@@ -1,88 +1,85 @@
-# ZenifyVagrant #
+# ZenifyWP
 
-- author/site : Jimmy MG Lim (mirageglobe@gmail.com) / www.mirageglobe.com
-- source : https://github.com/mirageglobe/zenifyvagrant
+ZenifyWP is a professional WordPress theme development environment and template. It provides a robust, pre-configured setup to streamline the creation and testing of high-quality WordPress themes, supporting both the modern **wp-env** (Docker-based) and traditional **Vagrant** workflows.
 
-ZenifyVagrant is a vagrant based development enviroment for wordpress and other projects. it is simple to use, preconfigured debian box that loads up a fully working of wordpress as an example. as a developer, all that is needed is your theme file cloned into vmsharesource/themes. a few samples can be seen in there already.
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-# To use #
+## Features
 
-ensure that the following dependancies are present,
-- vagrant 1.9+
-- virtualbox 5.0+
-- git 2.7+
+- **Modern Workflow**: Zero-config development using the official WordPress `wp-env` tool.
+- **Vagrant Support**: Pre-configured Debian-based VM for full-system isolation.
+- **Theme & Child Theme Support**: Includes both a parent theme (`zenifywp`) and a child theme (`zenifywp-child`).
+- **Development Tools**: Integrated `Makefile` for managing environments, builds, and site health.
+- **Code Standards**: Pre-configured for theme validation and debugging.
 
-to setup, clone this repo
-```
-  $ git clone git@github.com:mirageglobe/zenifywp-devenv.git
-```
+## Prerequisites
 
-then go into the folder (which is a separate git repo)
-```
-  $ cd pathtorepo/vmsharesource/themes
-```
+Ensure you have the following installed on your host machine:
 
-in this folder, clone your theme repo (such as zenifywp) into themes and it should look like the following
-```
-  $ ../pathtorepo/vmsharesource/themes/zenifywp
-  $ ../pathtorepo/vmsharesource/themes/twentytwelve
-```
+- **Node.js & NPM**: Required for `wp-env`.
+- **Docker**: Required for `wp-env`.
+- **Vagrant & VirtualBox** (Optional): Only if you prefer the VM workflow.
+- **Git**: 2.7 or higher.
 
-to start the server
-```
-make run
-```
+## Getting Started (Recommended: wp-env)
 
-if you update the vmbootstrap.sh file, you can refresh the vagrantvm by:
-```
-  $ sh vagrant.refresh.sh
-```
+1. **Clone the Repository**
+   ```bash
+   git clone https://github.com/mirageglobe/zenifywp.git
+   cd zenifywp
+   ```
 
-# Guidelines #
+2. **Start the Environment**
+   ```bash
+   make wp-up
+   ```
+   *Note: This will download the WordPress Docker images and start the site.*
 
-a few points to note before submitting PR :
+3. **Access the Site**
+   - **Site URL**: [http://localhost:8888](http://localhost:8888)
+   - **Admin Dashboard**: [http://localhost:8888/wp-admin](http://localhost:8888/wp-admin) (User: `admin`, Password: `password`)
 
-- ensure this is tested on debian (as indicated in vagrantfile)
-- ensure that themecheck plugin is installed and run against the theme
-- upload the themecheck xml in vmsourcefiles and import into your wordpress to test
+## Development Workflow
 
-## installation fails with virtual box guest additions
+Use the provided `Makefile` to manage your environment:
 
-if installation fails for vagrant, vb guest plugin will need to be installed.
-ref: https://stackoverflow.com/questions/22717428/vagrant-error-failed-to-mount-folders-in-linux-guest
-```
-  $ vagrant plugin install vagrant-vbguest
-```
+### wp-env (Docker)
+- `make wp-up`: Start the development environment.
+- `make wp-stop`: Stop the environment.
+- `make wp-shell`: Access the environment's shell.
+- `make wp-check`: Run theme check inside the environment.
+- `make wp-test`: Verify environment health and connectivity.
+- `make wp-clean`: Reset the environment (destroys data).
 
-and then reload
-```
-$ sh vagrant.refresh.sh
-$ sh vagrant.run.sh
-```
+### Theme Development
 
-# Roadmap #
+The source code for the themes is located in the `src` directory:
+- `src/zenifywp`: The main parent theme.
+- `src/zenifywp-child`: A starter child theme for customizations.
 
-- add option switch for footer helper navigations i.e. top / home / prev next
-- update to use debian stretch box - curl need to be installed and mariadb keys need to be changed
-- [done] added themecheck test data
-- [done] copy and sync mysql login data - http://serverfault.com/questions/103412/how-to-change-my-mysql-root-password-back-to-empty/103423#103423
-- [done] copy and install wordpress
-- [done] sync the folder from host to guest
+## Guidelines
 
-# License
+Before submitting a Pull Request, please ensure the following:
 
-Copyright 2015 Jimmy MG Lim (mirageglobe@gmail.com)
+- **Standards**: Run `make wp-check` or use the [Theme Check](https://wordpress.org/plugins/theme-check/) plugin included in `wp-env`.
+- **Verification**: Run `make wp-test` to ensure the environment is healthy.
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
+## Roadmap
 
-    http://www.apache.org/licenses/LICENSE-2.0
+- [ ] Add option switch for footer navigation (Top, Home, Prev/Next).
+- [x] Transitioned from Vagrant to modern `wp-env` workflow.
+- [x] Integrated `wp-env` for zero-config development.
+- [x] Automated WordPress installation and synchronization.
+- [x] Standardized `Makefile` and infrastructure files.
+- [x] Cleaned up legacy VM artifacts.
 
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
+## License
 
-License Breakdown: https://tldrlegal.com/license/apache-license-2.0-(apache-2.0)
+Copyright 2015-2026 Jimmy MG Lim (mirageglobe@gmail.com)
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at:
+
+[http://www.apache.org/licenses/LICENSE-2.0](http://www.apache.org/licenses/LICENSE-2.0)
+
+See the [LICENSE](LICENSE) file for the full text.
+Breakdown: [TL;DR Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))
