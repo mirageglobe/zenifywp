@@ -1,0 +1,15 @@
+{
+	"themes": [
+		"./src/zenifywp"
+	],
+	"plugins": [
+		"https://downloads.wordpress.org/plugin/theme-check.latest-stable.zip",
+		"https://downloads.wordpress.org/plugin/query-monitor.latest-stable.zip"
+	],
+	"config": {
+		"WP_DEBUG": true,
+		"WP_DEBUG_LOG": true,
+		"WP_DEBUG_DISPLAY": true,
+		"SCRIPT_DEBUG": true
+	}
+}

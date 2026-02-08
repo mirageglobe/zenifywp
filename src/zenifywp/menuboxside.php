@@ -1,25 +1,26 @@
-<!-- top nav collapse -->
+<?php
+/**
+ * Side menu template part
+ *
+ * @package zenifywp
+ */
+?>
+
 <div class="collapse navbar-collapse" id="bsnavbar-collapse">
-  <?php
-  $menubarpill = wp_nav_menu(array(
-    'depth'       => 0,
-    'sort_column' => 'menu_order, post_title',
-    'menu_class'  => 'menu',
-    'include'     => '',
-    'exclude'     => '',
-    'echo'        => false,
-    'show_home'   => false,
-    'link_before' => '',
-    'link_after'  => ''
-  ));
-
-  $menubarpill = str_replace('<ul>', '<ul class="nav nav-pills nav-stacked">', $menubarpill);
-  $menubarpill = str_replace("<ul class='children'>", '<ul class="nav nav-pills nav-stacked">', $menubarpill);
-  $menubarpill = str_replace('><a href', '><a href', $menubarpill);
-
-  echo $menubarpill;
-  ?>
+	<?php
+	wp_nav_menu( array(
+		'theme_location' => 'menu-1',
+		'container'      => false,
+		'menu_class'     => 'nav nav-pills nav-stacked',
+		'fallback_cb'    => 'wp_page_menu',
+	) );
+	?>
 </div>
-<div>
-  <?php register_sidebar( $args ); ?>
+
+<div class="site-sidebar">
+	<?php if ( is_active_sidebar( 'sidebar-1' ) ) : ?>
+		<ul id="sidebar">
+			<?php dynamic_sidebar( 'sidebar-1' ); ?>
+		</ul>
+	<?php endif; ?>
 </div>

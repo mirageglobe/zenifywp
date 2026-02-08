@@ -1,60 +1,38 @@
-<!DOCTYPE html>
+<?php
+/**
+ * WooCommerce compatibility template
+ *
+ * @link https://woocommerce.com/document/third-party-custom-theme-compatibility/
+ *
+ * @package zenifywp
+ */
 
-<html <?php language_attributes(); ?>>
+get_header();
 
-  <head>
-    <?php get_header(); ?>
-  </head>
+get_template_part( 'menuboxtop' ); 
+?>
 
-  <body <?php body_class(); ?>>
-    <!-- Anchor for top scroller -->
-    <a id="top"></a>
+<main id="primary" class="site-main container">
 
-    <div class="container">
+	<div class="row">
+		<div class="col-md-12 zen-searchform text-right texttiny">
+			<?php get_search_form(); ?>
+		</div>
+	</div>
 
-      <?php
-        get_template_part( 'menuboxtop' );
-        // get the template file. same as include.
-      ?>
+	<div id="content-area" class="row">
+		<div class="col-md-10 col-md-offset-1">
+			<?php woocommerce_content(); ?>
+		</div>
+	</div>
 
-      <!-- search form -->
-      <div class="pull-right texttiny zen_searchform">
-        <?php get_search_form(); ?>
-      </div>
-      <!-- end search form -->
+	<div class="row">
+		<div class="col-md-12">
+			<?php get_template_part( 'menuboxbottom' ); ?>
+		</div>
+	</div>
 
-      <!-- start top slider -->
-      <?php if(is_front_page()): ?>
-      <div class="col-md-12">
-      <?php
-        get_template_part( 'splash' );
-        // get the content splash template file. same as include
-      ?>
-      </div>
-      <?php endif; ?>
-      <!-- end top slider -->
+</main><!-- #primary -->
 
-      <!-- start content -->
-      <div class="col-md-12">
-        <div class="col-md-10 col-md-offset-1">
-        <?php woocommerce_content(); ?>
-        </div>
-      </div>
-      <!-- end content -->
-
-      <!-- optional lowermenu content -->
-      <div class="col-md-12">
-      <?php
-        get_template_part( 'menuboxbottom' );
-        // get the template file. same as include.
-      ?>
-      </div>
-      <!-- end lowermenu content -->
-
-      <div class="col-md-12">
-        <?php get_footer(); ?>
-      </div>
-
-    </div>
-  </body>
-</html>
+<?php
+get_footer();
