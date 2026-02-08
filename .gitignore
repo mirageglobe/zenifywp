@@ -38,4 +38,6 @@ wp-content/wp-cache-config.php
 bin/
 tmp/
 temp/
-.svn
+
+# --- Build Artifacts ---
+dist/

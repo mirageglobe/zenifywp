@@ -83,3 +83,34 @@ Licensed under the Apache License, Version 2.0 (the "License"); you may not use 
 
 See the [LICENSE](LICENSE) file for the full text.
 Breakdown: [TL;DR Legal](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0))
+
+## Theme Details (zenifywp)
+
+- **Maintainer**: Jimmy MG Lim (mirageglobe@gmail.com) / [www.mirageglobe.com](http://www.mirageglobe.com)
+- **Source**: [https://github.com/mirageglobe/zenifywp](https://github.com/mirageglobe/zenifywp)
+
+ZenifyWP is built using HTML5 with responsive Bootstrap (mobile-first). It includes FontAwesome, Bootstrap, and jQuery by default.
+
+### Theme Features
+- WooCommerce compatible
+- Includes Bootstrap (via CDN)
+- Includes FontAwesome (via CDN)
+- Includes jQuery (via CDN)
+- Includes top fonts (Source Sans Pro, Open Sans, Lato)
+- Mobile-first responsive
+- Preset gallery layout supported
+- RSS feed supported
+- Modular layout design
+- Customizer support via Appearance > Customize > Zenify Settings
+- Options to show one of three menu layouts (left/right/top)
+- Options to show/hide author name
+
+### Usage
+**Method 1**:
+- Checkout the repository.
+- Run `buildzip.sh` (if available) or zip the `src/zenifywp` folder.
+
+**Method 2**:
+- Download from GitHub.
+- Compress `src/zenifywp` into a zip file.
+- Upload to WordPress Themes.

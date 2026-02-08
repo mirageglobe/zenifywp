@@ -10,9 +10,15 @@
 .ONESHELL:
 SHELL := /bin/bash
 
+# === Variables ===
+
+PORT := 8888
+TEST_PORT := 8889
+IP_ADDR := $(shell ipconfig getifaddr en0 2>/dev/null || echo "unknown")
+
 # === Targets ===
 
-.PHONY: all clean help env build test deploy run wp-up wp-stop wp-clean wp-shell wp-check wp-test
+.PHONY: all clean help env build test deploy run wp-up wp-stop wp-clean wp-sh wp-logs wp-check wp-test
 
 ##@ Development
 
@@ -24,9 +30,14 @@ env: ## Prime environment and check dependencies
 	@command -v bats || echo "Warning: bats-core is missing"
 	@echo ":: Environment check complete ::"
 
-build: ## Build project components
-	@echo ":: Building project ::"
-	# Add specific build steps here if needed
+package: ## Package the theme into a zip file for distribution
+	@echo ":: Packaging theme ::"
+	@mkdir -p dist
+	@cd src && zip -r ../dist/zenifywp.zip zenifywp -x "*.DS_Store" "*.git*" "*__MACOSX*"
+	@echo ":: Package created at dist/zenifywp.zip ::"
+
+build: ## Build project components (alias for package)
+	@$(MAKE) package
 
 test: ## Run tests (bats and shellcheck)
 	@echo ":: Running tests ::"
@@ -41,25 +52,36 @@ clean: ## Clean up temporary files and logs
 
 ##@ WordPress Environment (wp-env)
 
-wp-up: ## Start the wp-env environment
+wp-up: ## Start the wp-env environment and show URLs
 	@echo ":: Starting wp-env ::"
-	npx @wordpress/env start
+	@npx @wordpress/env start
+	@echo ""
+	@echo -e "\033[1;32m\033[1m✔ WordPress is ready!\033[0m"
+	@echo -e "  - \033[36mLocal URL:\033[0m    http://localhost:$(PORT)"
+	@echo -e "  - \033[36mNetwork URL:\033[0m  http://$(IP_ADDR):$(PORT)"
+	@echo -e "  - \033[36mTest Site:\033[0m    http://localhost:$(TEST_PORT)"
+	@echo -e "  - \033[36mDashboard:\033[0m    http://localhost:$(PORT)/wp-admin"
+	@echo -e "  - \033[36mCredentials:\033[0m  admin / password"
 
 wp-stop: ## Stop the wp-env environment
 	@echo ":: Stopping wp-env ::"
-	npx @wordpress/env stop
+	@npx @wordpress/env stop
+
+wp-logs: ## Tail WordPress logs
+	@echo ":: Tailing WordPress logs ::"
+	@npx @wordpress/env run cli tail -f wp-content/debug.log
+
+wp-sh: ## Access the WordPress CLI shell
+	@echo ":: Entering WordPress CLI shell ::"
+	@npx @wordpress/env run cli bash
 
 wp-clean: ## Reset the wp-env environment (CAUTION: destroys data)
 	@echo ":: Resetting wp-env ::"
-	npx @wordpress/env clean-all
-
-wp-shell: ## Access the wp-env shell
-	@echo ":: Entering wp-env shell ::"
-	npx @wordpress/env run cli bash
+	@npx @wordpress/env clean-all
 
 wp-check: ## Run theme check inside wp-env
 	@echo ":: Running Theme Check ::"
-	npx @wordpress/env run cli wp theme check $(shell basename $(PWD))
+	@npx @wordpress/env run cli wp theme check $(shell basename $(PWD))
 
 wp-test: ## Verify the wp-env environment and connectivity
 	@echo ":: Verifying wp-env ::"
@@ -67,8 +89,9 @@ wp-test: ## Verify the wp-env environment and connectivity
 	@command -v npx >/dev/null 2>&1 || { echo "Error: NPX is not installed"; exit 1; }
 	@npx @wordpress/env --version >/dev/null 2>&1 || { echo "Error: wp-env is not working"; exit 1; }
 	@echo ":: Checking site connectivity ::"
-	@curl -s -I http://localhost:8888 | grep "200 OK" >/dev/null 2>&1 || echo "Warning: Site may not be running (no 200 OK from localhost:8888)"
+	@curl -s -I http://localhost:$(PORT) | grep "200 OK" >/dev/null 2>&1 || echo "Warning: Site may not be running (no 200 OK from localhost:$(PORT))"
 	@echo ":: Environment verification complete ::"
+	@$(MAKE) wp-up --no-print-directory
 
 ##@ Helpers
 
